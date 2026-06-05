@@ -14,19 +14,17 @@
   }
 
   :root {
-    --bg: oklch(0.12 0 0);
-    --surface: oklch(0.16 0 0);
-    --surface-alt: oklch(0.20 0.01 280);
-    --text: oklch(0.92 0 0);
-    --text-dim: oklch(0.55 0.02 280);
-    --accent: oklch(0.72 0.22 32);
-    --accent-glow: oklch(0.82 0.24 32);
-    --food: oklch(0.68 0.22 12);
-    --snake-head: oklch(0.75 0.22 32);
-    --snake-body-1: oklch(0.65 0.18 28);
-    --snake-body-2: oklch(0.55 0.14 24);
-    --danger: oklch(0.62 0.24 22);
-    --grid-line: oklch(0.2 0.01 280);
+    --bg: #141416;
+    --surface: #1c1c20;
+    --surface-alt: #21212b;
+    --text: #ebebeb;
+    --text-dim: #7d7d8a;
+    --accent: #e87a20;
+    --accent-glow: #f0903a;
+    --food: #d45034;
+    --snake-head: #f5782e;
+    --danger: #e05030;
+    --grid-line: #252530;
     --font-display: 'Orbitron', sans-serif;
     --font-body: 'Noto Sans SC', sans-serif;
   }
@@ -76,7 +74,6 @@
     padding: clamp(16px, 3vw, 40px);
   }
 
-  /* ---- Game Area ---- */
   .game-panel {
     position: relative;
   }
@@ -94,7 +91,7 @@
     font-weight: 900;
     letter-spacing: 0.25em;
     color: var(--accent);
-    text-shadow: 0 0 20px var(--accent-glow), 0 0 60px oklch(0.72 0.22 32 / 0.3);
+    text-shadow: 0 0 20px var(--accent-glow), 0 0 60px rgba(232, 122, 32, 0.3);
     text-transform: uppercase;
   }
 
@@ -108,13 +105,13 @@
 
   .canvas-wrapper {
     position: relative;
-    border: 2px solid oklch(0.25 0.02 280);
+    border: 2px solid #2c2c38;
     border-radius: 6px;
     overflow: hidden;
     box-shadow:
-      0 0 0 1px oklch(0.3 0.02 280),
-      0 0 40px oklch(0.72 0.22 32 / 0.08),
-      inset 0 0 60px oklch(0 0 0 / 0.4);
+      0 0 0 1px #333340,
+      0 0 40px rgba(232, 122, 32, 0.08),
+      inset 0 0 60px rgba(0, 0, 0, 0.4);
   }
 
   canvas {
@@ -129,9 +126,9 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    background: oklch(0.1 0 0 / 0.85);
+    background: rgba(10, 10, 12, 0.85);
     backdrop-filter: blur(8px);
-    transition: opacity 0.4s ease-out-quart;
+    transition: opacity 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
     pointer-events: none;
     opacity: 0;
   }
@@ -164,7 +161,7 @@
     font-size: 64px;
     font-weight: 900;
     color: var(--accent-glow);
-    text-shadow: 0 0 40px oklch(0.82 0.24 32 / 0.5);
+    text-shadow: 0 0 40px rgba(240, 144, 58, 0.5);
   }
 
   .overlay-hint {
@@ -181,7 +178,6 @@
     50% { opacity: 1; }
   }
 
-  /* ---- Side Panel ---- */
   .side-panel {
     display: flex;
     flex-direction: column;
@@ -191,7 +187,7 @@
 
   .stat-card {
     background: var(--surface-alt);
-    border: 1px solid oklch(0.25 0.02 280);
+    border: 1px solid #2c2c38;
     border-radius: 6px;
     padding: 16px 20px;
   }
@@ -210,7 +206,7 @@
     font-size: clamp(28px, 4vw, 40px);
     font-weight: 900;
     color: var(--accent);
-    text-shadow: 0 0 12px oklch(0.72 0.22 32 / 0.4);
+    text-shadow: 0 0 12px rgba(232, 122, 32, 0.4);
   }
 
   .stat-best {
@@ -244,7 +240,7 @@
     width: 6px;
     height: 6px;
     border-radius: 50%;
-    background: oklch(0.3 0.02 280);
+    background: #333340;
   }
 
   .speed-dot.active {
@@ -263,7 +259,7 @@
   .key {
     display: inline-block;
     background: var(--surface-alt);
-    border: 1px solid oklch(0.3 0.02 280);
+    border: 1px solid #2c2c38;
     border-radius: 3px;
     padding: 2px 7px;
     font-family: var(--font-display);
@@ -282,24 +278,24 @@
     font-weight: 700;
     letter-spacing: 0.15em;
     text-transform: uppercase;
-    color: var(--bg);
+    color: #141416;
     background: var(--accent);
     border: none;
     border-radius: 4px;
     cursor: pointer;
-    transition: all 0.15s ease-out-quart;
-    box-shadow: 0 0 20px oklch(0.72 0.22 32 / 0.2);
+    transition: all 0.15s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    box-shadow: 0 0 20px rgba(232, 122, 32, 0.2);
   }
 
   .btn:hover {
     background: var(--accent-glow);
-    box-shadow: 0 0 30px oklch(0.82 0.24 32 / 0.35);
+    box-shadow: 0 0 30px rgba(240, 144, 58, 0.35);
     transform: translateY(-1px);
   }
 
   .btn:active {
     transform: translateY(0);
-    box-shadow: 0 0 10px oklch(0.72 0.22 32 / 0.15);
+    box-shadow: 0 0 10px rgba(232, 122, 32, 0.15);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -399,7 +395,6 @@ const ctx = canvas.getContext('2d');
 const COLS = 25;
 const ROWS = 25;
 const CELL = 24;
-const GAP = 1;
 
 canvas.width = COLS * CELL;
 canvas.height = ROWS * CELL;
@@ -424,7 +419,7 @@ let nextDirection = { x: 1, y: 0 };
 let food = null;
 let score = 0;
 let bestScore = 0;
-let gameState = 'start'; // start | playing | paused | over
+let gameState = 'start';
 let gameLoop = null;
 let lastMoveTime = 0;
 let moveInterval = BASE_SPEED;
@@ -458,6 +453,14 @@ function randomFood() {
       return { x: fx, y: fy };
     }
   }
+}
+
+// Snake body color gradient: warm orange → deep red-brown
+function snakeBodyColor(t) {
+  const r = Math.round(245 - t * 95);
+  const g = Math.round(90 - t * 30);
+  const b = Math.round(45 + t * 30);
+  return `rgb(${r},${g},${b})`;
 }
 
 function resetGame() {
@@ -505,7 +508,7 @@ function updateParticles() {
 }
 
 function drawGrid() {
-  ctx.strokeStyle = 'oklch(0.2 0.01 280)';
+  ctx.strokeStyle = '#252530';
   ctx.lineWidth = 0.5;
   for (let x = 0; x <= COLS; x++) {
     ctx.beginPath();
@@ -525,26 +528,24 @@ function drawSnake() {
   for (let i = snake.length - 1; i >= 0; i--) {
     const s = snake[i];
     const t = i / Math.max(snake.length - 1, 1);
-    const hue = 32 - t * 12;
-    const lightness = 0.72 - t * 0.22;
-    const chroma = 0.22 - t * 0.1;
 
     if (i === 0) {
-      ctx.fillStyle = 'oklch(0.75 0.25 32)';
-      ctx.shadowColor = 'oklch(0.82 0.28 32 / 0.7)';
+      ctx.fillStyle = '#f5782e';
+      ctx.shadowColor = 'rgba(255, 95, 55, 0.7)';
       ctx.shadowBlur = 10;
     } else {
-      ctx.fillStyle = `oklch(${lightness} ${chroma} ${hue})`;
+      ctx.fillStyle = snakeBodyColor(t);
       ctx.shadowColor = 'transparent';
       ctx.shadowBlur = 0;
     }
 
     const pad = i === 0 ? 1 : 1.5;
-    const radius = i === 0 ? 5 : 4 - t * 2;
+    const radius = i === 0 ? 5 : Math.max(1, 4 - t * 2);
     roundRect(s.x * CELL + pad, s.y * CELL + pad, CELL - pad * 2, CELL - pad * 2, radius);
 
+    // Eye on head
     if (i === 0) {
-      ctx.fillStyle = 'oklch(0.92 0.02 32 / 0.3)';
+      ctx.fillStyle = 'rgba(242, 224, 220, 0.3)';
       ctx.shadowBlur = 0;
       roundRect(s.x * CELL + 6, s.y * CELL + 6, 4, 4, 2);
     }
@@ -561,8 +562,8 @@ function drawFood() {
 
   // Glow
   const glow = ctx.createRadialGradient(fx, fy, r * 0.5, fx, fy, r * 2.5);
-  glow.addColorStop(0, 'oklch(0.68 0.24 12 / 0.5)');
-  glow.addColorStop(0.5, 'oklch(0.68 0.24 12 / 0.15)');
+  glow.addColorStop(0, 'rgba(255, 57, 112, 0.5)');
+  glow.addColorStop(0.5, 'rgba(255, 57, 112, 0.15)');
   glow.addColorStop(1, 'transparent');
   ctx.fillStyle = glow;
   ctx.beginPath();
@@ -570,15 +571,15 @@ function drawFood() {
   ctx.fill();
 
   // Core
-  ctx.fillStyle = 'oklch(0.68 0.24 12)';
-  ctx.shadowColor = 'oklch(0.68 0.26 12 / 0.6)';
+  ctx.fillStyle = '#e8485a';
+  ctx.shadowColor = 'rgba(255, 33, 108, 0.6)';
   ctx.shadowBlur = 8;
   ctx.beginPath();
   ctx.arc(fx, fy, r, 0, Math.PI * 2);
   ctx.fill();
 
   // Highlight
-  ctx.fillStyle = 'oklch(0.85 0.1 12 / 0.5)';
+  ctx.fillStyle = 'rgba(255, 179, 188, 0.5)';
   ctx.shadowBlur = 0;
   ctx.beginPath();
   ctx.arc(fx - r * 0.25, fy - r * 0.25, r * 0.3, 0, Math.PI * 2);
@@ -589,7 +590,7 @@ function drawFood() {
 
 function drawParticles() {
   for (const p of particles) {
-    ctx.fillStyle = `oklch(0.72 0.22 32 / ${p.life})`;
+    ctx.fillStyle = `rgba(232, 122, 32, ${p.life})`;
     ctx.beginPath();
     ctx.arc(p.x, p.y, 2.5 * p.life, 0, Math.PI * 2);
     ctx.fill();
@@ -629,13 +630,11 @@ function moveSnake() {
   const head = snake[0];
   const newHead = { x: head.x + direction.x, y: head.y + direction.y };
 
-  // Wall collision
   if (newHead.x < 0 || newHead.x >= COLS || newHead.y < 0 || newHead.y >= ROWS) {
     endGame();
     return;
   }
 
-  // Self collision
   if (snake.some(s => s.x === newHead.x && s.y === newHead.y)) {
     endGame();
     return;
@@ -668,7 +667,6 @@ function endGame() {
   }
   finalScore.textContent = score;
 
-  // Death particles
   const head = snake[0];
   spawnParticles(head.x, head.y, 16);
 
@@ -714,7 +712,6 @@ function gameTick() {
   render();
 }
 
-// Input
 function handleDirection(dx, dy) {
   if (gameState === 'start') {
     if (dx !== 0 || dy !== 0) {
@@ -727,7 +724,7 @@ function handleDirection(dx, dy) {
   if (gameState !== 'playing') return;
 
   if ((dx !== 0 && direction.x === 0) || (dy !== 0 && direction.y === 0)) {
-    if (dx === -direction.x && dy === -direction.y) return; // no reverse
+    if (dx === -direction.x && dy === -direction.y) return;
     nextDirection = { x: dx, y: dy };
   }
 }
@@ -766,7 +763,6 @@ btnRestart.addEventListener('click', () => {
   render();
 });
 
-// Initial render
 resetGame();
 updateSpeedDots();
 render();
